@@ -11,19 +11,25 @@ input,select{background:#1b1b1b;color:var(--ink);border:1px solid #606060;border
 @media(max-width:420px){main{padding:15px 12px 30px}.quick-card{padding:14px}.quick-grid{gap:13px 10px}.quick-grid label{font-size:13px}.quick-grid input{padding:11px 12px;font-size:16px}.quick-stat{font-size:13px}.quick-stat output{font-size:16px}.mix-wrap{padding:12px}.mix-wrap .panel{padding:12px}.seed-top{grid-template-columns:minmax(0,1fr) 78px auto}.area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:300px){.quick-grid{grid-template-columns:1fr}}
 @media print{:root{color-scheme:light;--ink:#111;--muted:#444;--bg:white;--line:#ccc;--accent:#174b2d}body,main,.panel,.seed-card,.metric,.quick-card,.mix-wrap,.source-wrap,input,select{background:white;color:#111}.quick-formula .numerator{border-color:#111}.quick-answer{color:#174b2d}}
-</style><main><header><div class="eyebrow">Native seed calculator · V1.3</div><h1>Native Seed Mix & PLS Calculator</h1><div class="muted">Find out how many live seeds you're planting per square foot.</div></header>
+
+.quick-field{min-width:0}.quick-field-label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}.quick-value{display:block;width:100%;text-align:left;min-height:50px;padding:11px 14px;background:#202020;border:1px solid #676767;color:#f3f3f3;font-size:20px;font-weight:550;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.quick-value[aria-pressed="true"]{border:2px solid var(--accent);padding:10px 13px;background:#17271e}.unit-row{display:flex;gap:5px;margin-top:6px}.unit-row button{flex:1;min-width:0;padding:6px 4px;font-size:12px;background:#252525;border:1px solid #555;color:#ddd;border-radius:8px}.unit-row button[aria-pressed="true"]{background:#284b36;border-color:#66bd85;color:#fff}.key-section{border-top:1px solid #383838;margin-top:18px;padding-top:14px}.key-caption{color:var(--muted);font-size:13px;margin-bottom:9px}.key-caption strong{color:var(--ink)}.quick-presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.quick-presets button{background:#292929;color:#eee;border:1px solid #505050;padding:7px 11px;font-size:13px}.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.keypad button{background:#363636;color:#fff;border:1px solid #4b4b4b;border-radius:10px;font-size:23px;font-weight:500;min-height:49px;padding:6px;touch-action:manipulation}.keypad button:active,.quick-presets button:active{background:#555}.keypad button[data-key="clear"]{font-size:16px}.keypad .next-key{grid-column:span 2;background:#244e33;border-color:#438258;color:#e9ffef;font-size:16px}.quick-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.quick-controls button{font-size:12px;padding:6px 10px}.quick-controls span{font-size:12px;color:var(--muted)}.quick-output{margin-top:16px}.quick-grid{align-items:start}@media(max-width:420px){.quick-value{font-size:18px;padding:10px;min-height:45px}.quick-value[aria-pressed="true"]{padding:9px}.keypad button{min-height:44px}.quick-card{padding:13px}}@media print{.key-section,.unit-row,.quick-controls{display:none!important}.quick-value{background:white;color:#111}}
+</style><main><header><div class="eyebrow">Native seed calculator · V1.4</div><h1>Native Seed Mix & PLS Calculator</h1><div class="muted">Find out how many live seeds you're planting per square foot.</div></header>
 <section aria-labelledby="quick-heading">
 <div class="quick-formula" aria-label="Seeds per pound times bulk pounds times PLS decimal, divided by square footage"><span class="numerator">Seeds/lb × Bulk lbs × PLS decimal</span><span class="denominator">Square footage</span></div>
 <h2 class="quick-title" id="quick-heading">Quick PLS calculator</h2>
 <div class="quick-card"><div class="quick-grid">
-<label>PLS percentage (%)<input id="quickPls" type="number" inputmode="decimal" min="0" max="100" step="any" value="76.71"></label>
-<label>Seeds per pound<input id="quickCount" type="number" inputmode="decimal" min="0" step="any" value="109292"></label>
-<label>Bulk pounds applied<input id="quickBulk" type="number" inputmode="decimal" min="0" step="any" value="0.63"></label>
-<label>Square footage<input id="quickArea" type="number" inputmode="decimal" min="0" step="any" value="43560"></label>
-</div><div class="quick-output" aria-live="polite"><div class="quick-label">Pure live seeds per square foot</div><div class="quick-answer" id="quickDensity">—</div>
+<div class="quick-field"><span class="quick-field-label" id="labelPls">PLS percentage (%)</span><button type="button" class="quick-value" data-field="pls" id="quickPls" aria-labelledby="labelPls quickPls" aria-pressed="true">76.71</button></div>
+<div class="quick-field"><span class="quick-field-label" id="labelCount">Seeds per pound</span><button type="button" class="quick-value" data-field="count" id="quickCount" aria-labelledby="labelCount quickCount" aria-pressed="false">109292</button></div>
+<div class="quick-field"><span class="quick-field-label" id="labelBulk">Seed weight</span><button type="button" class="quick-value" data-field="bulk" id="quickBulk" aria-labelledby="labelBulk quickBulk" aria-pressed="false">0.63</button><div class="unit-row" aria-label="Weight units"><button type="button" data-weight="lb" aria-pressed="true">lb</button><button type="button" data-weight="oz" aria-pressed="false">oz</button><button type="button" data-weight="g" aria-pressed="false">g</button></div></div>
+<div class="quick-field"><span class="quick-field-label" id="labelArea">Planting area</span><button type="button" class="quick-value" data-field="area" id="quickArea" aria-labelledby="labelArea quickArea" aria-pressed="false">43560</button><div class="unit-row" aria-label="Area units"><button type="button" data-areaunit="sqft" aria-pressed="true">sq. ft.</button><button type="button" data-areaunit="acre" aria-pressed="false">acres</button></div></div>
+</div>
+<div class="key-section no-print" id="quickKeys"><div class="key-caption">Editing: <strong id="quickEditing">PLS percentage</strong></div><div class="quick-presets" id="quickPresets" aria-label="Common values"></div><div class="keypad" aria-label="Number pad">
+<button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key=".">.</button><button type="button" data-key="0">0</button><button type="button" data-key="back" aria-label="Delete last digit">⌫</button><button type="button" data-key="clear" aria-label="Clear selected value">Clear</button><button type="button" data-key="next" class="next-key" aria-label="Select next field">Next field ›</button>
+</div><div class="quick-controls"><span>Tap a value, then use the number pad.</span><button type="button" id="quickReset" class="alt">Reset example</button></div></div>
+<div class="quick-output" aria-live="polite"><div class="quick-label">Pure live seeds per square foot</div><div class="quick-answer" id="quickDensity">—</div>
 <div class="quick-stat"><span>Seed count before PLS adjustment</span><output id="quickTotal">—</output></div><div class="quick-stat"><span>Total pure live seeds</span><output id="quickLive">—</output></div>
 <p class="quick-error" id="quickError" hidden></p></div></div>
-<p class="quick-note">Editable example. Use the PLS percentage from your seed label and seeds per pound of pure seed. One acre = 43,560 square feet. Estimated live seeds are not guaranteed seedlings.</p></section>
+<p class="quick-note">Tap any value to edit it. Select pounds, ounces or grams for seed weight, and square feet or acres for area. Use PLS from the seed label and seeds per pound of pure seed. The formula converts your choices to pounds and square feet automatically. Estimated live seeds are not guaranteed seedlings.</p></section>
 <details class="mix-wrap" id="mixBuilder"><summary>Build a seed mix</summary><p class="notice">Calculate how much of each species to buy, using the reference library or your own seed information.</p>
 
 <section class="panel"><h2><span class="step">1</span>How much area are you planting?</h2><div class="grid area-grid"><label>Planting area<input id="area" type="number" min="0.0001" step="any" value="1000"></label><label>Unit<select id="unit"><option value="1">Square feet</option><option value="43560">Acres</option></select></label></div><details class="advanced" id="settings"><summary>More planting settings</summary><div class="grid" style="margin-top:12px"><label>Project name<input id="project" value="My seed mix"></label><label>Calculation method<select id="mode"><option value="share">Relative seed amounts (simple)</option><option value="density">Live seeds per square foot</option><option value="stand">Full-stand rate fractions</option><option value="bulk">Existing bulk lb/acre</option></select></label><label>Target live seeds/ft²<input id="target" type="number" min="0.01" step="any" value="30"></label><label>Rate multiplier<input id="factor" type="number" min="0.01" step="any" value="1"></label></div><p class="muted" id="modehelp"></p><div class="actions no-print"><button class="alt" data-target="20">20 seeds/ft²</button><button class="alt" data-target="30">30 seeds/ft²</button><button class="alt" data-target="40">40 seeds/ft²</button><button class="alt" data-target="60">60 seeds/ft²</button></div></details><p class="notice" id="planhint"></p></section>
@@ -42,16 +48,65 @@ function quickCalculation(pls,count,bulk,area){
   const total=count*bulk,live=total*pls/100,density=live/area;
   return [total,live,density].every(Number.isFinite)?{total,live,density}:null;
 }
+
+const quickDefaults={pls:'76.71',count:'109292',bulk:'0.63',area:'43560'};
+const quickFields=['pls','count','bulk','area'],quickIds={pls:'quickPls',count:'quickCount',bulk:'quickBulk',area:'quickArea'},quickLabels={pls:'PLS percentage',count:'Seeds per pound',bulk:'Seed weight',area:'Planting area'};
+const weightUnits={lb:1,oz:1/16,g:1/453.59237},areaUnits={sqft:1,acre:43560};
+let quickValues={...quickDefaults},quickField='pls',quickWeight='lb',quickAreaUnit='sqft',quickReplace=true;
+let quickExact={bulk:0.63,area:43560};
+function quickBase(k){return k==='bulk'?quickExact.bulk:quickExact.area}
+function quickSet(k,v){quickValues[k]=String(v);if(k==='bulk')quickExact.bulk=val(v)*weightUnits[quickWeight];if(k==='area')quickExact.area=val(v)*areaUnits[quickAreaUnit]}
+function quickSelect(k){if(!quickFields.includes(k))return;quickField=k;quickReplace=true;renderQuick()}
+function quickNumber(k){return val(quickValues[k])}
+function quickConvert(k,u){
+  const units=k==='bulk'?weightUnits:areaUnits;if(!Object.hasOwn(units,u))return;
+  const base=quickBase(k);if(k==='bulk')quickWeight=u;else quickAreaUnit=u;
+  if(Number.isFinite(base)){let n=base/units[u];quickValues[k]=String(Number(n.toPrecision(12)))}
+  quickField=k;quickReplace=true;renderQuick();
+}
+function quickPreset(k,v,u){if(k==='bulk'&&u)quickWeight=u;if(k==='area'&&u)quickAreaUnit=u;quickField=k;quickSet(k,v);quickReplace=true;renderQuick()}
+function quickPress(key){
+  if(key==='next'){quickSelect(quickFields[(quickFields.indexOf(quickField)+1)%quickFields.length]);return}
+  let v=quickValues[quickField];
+  if(key==='clear'){quickSet(quickField,'');quickReplace=false}
+  else if(key==='back'){quickSet(quickField,v.slice(0,-1));quickReplace=false}
+  else if(/^[0-9.]$/.test(key)){
+    if(quickReplace)v='';
+    if(key==='.'&&v.includes('.'))return;
+    if(key==='.')v=v||'0';
+    else if(v==='0')v='';
+    if(v.length>=18)return;
+    quickSet(quickField,v+key);quickReplace=false;
+  }
+  renderQuick();
+}
+function quickReset(){quickValues={...quickDefaults};quickWeight='lb';quickAreaUnit='sqft';quickExact={bulk:0.63,area:43560};quickField='pls';quickReplace=true;renderQuick()}
+const quickPresets={
+pls:[[50,'50%'],[75,'75%'],[80,'80%'],[90,'90%'],[100,'100%']],
+count:[[10000,'10k'],[100000,'100k'],[250000,'250k'],[500000,'500k'],[1000000,'1M']],
+bulk:[[1,'1 oz','oz'],[4,'4 oz','oz'],[8,'8 oz','oz'],[1,'1 lb','lb'],[5,'5 lb','lb'],[10,'10 lb','lb'],[25,'25 lb','lb']],
+area:[[100,'100 ft²','sqft'],[1000,'1,000 ft²','sqft'],[10000,'10,000 ft²','sqft'],[0.25,'¼ acre','acre'],[0.5,'½ acre','acre'],[1,'1 acre','acre'],[5,'5 acres','acre']]
+};
 function renderQuick(){
- const result=quickCalculation(...['quickPls','quickCount','quickBulk','quickArea'].map(id=>val($(id).value)));
+ quickFields.forEach(k=>{const b=$(quickIds[k]);b.textContent=quickValues[k]||'—';b.setAttribute('aria-pressed',String(k===quickField))});
+ document.querySelectorAll('[data-weight]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.weight===quickWeight)));
+ document.querySelectorAll('[data-areaunit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.areaunit===quickAreaUnit)));
+ $('quickEditing').textContent=quickLabels[quickField]+(quickField==='bulk'?' ('+quickWeight+')':quickField==='area'?' ('+(quickAreaUnit==='acre'?'acres':'sq. ft.')+')':'');
+ $('quickPresets').innerHTML=quickPresets[quickField].map(([v,label,u])=>'<button type="button" data-preset="'+v+'" data-preset-unit="'+(u||'')+'">'+label+'</button>').join('');
+ const result=quickCalculation(quickNumber('pls'),quickNumber('count'),quickExact.bulk,quickExact.area);
  $('quickError').hidden=!!result;
- $('quickError').textContent=result?'':'Enter PLS from 0–100%, positive seeds per pound and area, and nonnegative bulk pounds.';
+ $('quickError').textContent=result?'':'Enter PLS from 0–100%, positive seeds per pound and area, and nonnegative seed weight.';
  $('quickDensity').textContent=result?(result.density>0&&result.density<0.005?'< 0.01':result.density.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))+' PLS/sq. ft.':'—';
  const fmtQuick=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
  $('quickTotal').textContent=result?fmtQuick(result.total):'—';
  $('quickLive').textContent=result?fmtQuick(result.live):'—';
 }
-['quickPls','quickCount','quickBulk','quickArea'].forEach(id=>$(id).addEventListener('input',renderQuick));
+document.querySelectorAll('[data-field]').forEach(b=>b.addEventListener('click',()=>quickSelect(b.dataset.field)));
+document.querySelectorAll('[data-weight]').forEach(b=>b.addEventListener('click',()=>quickConvert('bulk',b.dataset.weight)));
+document.querySelectorAll('[data-areaunit]').forEach(b=>b.addEventListener('click',()=>quickConvert('area',b.dataset.areaunit)));
+document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>quickPress(b.dataset.key)));
+$('quickPresets').addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(b)quickPreset(quickField,b.dataset.preset,b.dataset.presetUnit)});
+$('quickReset').addEventListener('click',quickReset);
+document.querySelector('[aria-labelledby="quick-heading"]')?.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea,select'))return;const key=e.key==='Backspace'?'back':e.key==='Delete'?'clear':e.key;if(/^[0-9.]$/.test(key)||key==='back'||key==='clear'){e.preventDefault();quickPress(key)}});
 renderQuick();
-
 </script></html>
